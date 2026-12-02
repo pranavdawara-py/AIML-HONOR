@@ -10,6 +10,7 @@ from marketplace import (
     LowestAPRStrategy, calc_emi, export_auction_files, load_auction_files,
     reconcile_payouts,
 )
+from modeling_and_plots import train_classifier
 from yield_engine import (
     LOAN_DTYPE, build_waterfall_cashflows, contract_irr, irr_gu,
     memmap_portfolio_irr, portfolio_irr_parallel, portfolio_irr_serial,
@@ -31,7 +32,12 @@ def read_num(prompt, allow_zero=False, as_int=False):
 
 def _load_model():
     if not os.path.exists(MODEL_PATH):
-        return None
+        print("training outcome classifier for first run...")
+        try:
+            return train_classifier(data_dir=os.path.dirname(os.path.dirname(MODEL_PATH)), quiet=True)
+        except Exception as e:
+            print("model training failed:", e)
+            return None
     try:
         import joblib
         return joblib.load(MODEL_PATH)

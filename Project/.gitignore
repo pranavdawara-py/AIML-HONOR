@@ -8,7 +8,8 @@ __pycache__/
 *.json
 *.png
 *.gz
-data/
+data/*
+!data/kaggle_loans.csv
 dist/
 !spark_etl_pkg/dist/
 !spark_etl_pkg/dist/*.whl

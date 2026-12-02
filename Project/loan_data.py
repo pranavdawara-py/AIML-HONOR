@@ -37,8 +37,9 @@ def read_lendingclub(path, max_rows=20000, chunksize=200_000, seed=42):
         if len(last_dates) > 0 and (pd.isna(snap) or last_dates.max() > snap):
             snap = last_dates.max()
         chunk = chunk[_clean_status(chunk["loan_status"]).isin(FINAL_STATUS)]
-        if len(chunk) > per_chunk:
-            chunk = chunk.sample(per_chunk, random_state=seed)
+        limit = max_rows if len(chunk) <= max_rows * 2 else per_chunk
+        if len(chunk) > limit:
+            chunk = chunk.sample(limit, random_state=seed)
         if len(chunk) > 0:
             parts.append(chunk)
     out = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=LC_COLUMNS)
