@@ -1,6 +1,6 @@
 # LendWise
 
-LendWise is my Assignment 10 project for Advanced Python for Machine Learning (tested on Python 3.14 and pandas 3.0). It simulates a local P2P lending marketplace in the terminal with registration/login, virtual wallet deposit and withdraw, loan listings, 1% commission bids, fractional note matching, repayments/prepayments/defaults, and trust scores (starts at 650, +15 on full repay, -50 on default).
+LendWise is my Assignment 10 project for Advanced Python for Machine Learning. It simulates a local P2P lending marketplace in the terminal with registration/login, virtual wallet deposit and withdraw, loan listings, 1% commission bids, fractional note matching, repayments/prepayments/defaults, and trust scores (starts at 650, +15 on full repay, -50 on default).
 
 ## Unit Mapping
 
